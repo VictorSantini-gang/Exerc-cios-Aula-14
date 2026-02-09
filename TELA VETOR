@@ -1,0 +1,74 @@
+public class TelaVetor extends javax.swing.JFrame {
+    
+    int vetor[] = new int[5];
+    DefaultListModel lista = new DefaultListModel();
+    int selecionado = 0;
+
+
+
+
+public TelaVetor() {
+        initComponents();
+        for(int c = 0; c < vetor.length; c ++) {
+            lista.addElement(vetor[c]);
+        }
+    }
+
+
+
+
+ private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {                                       
+        // TODO add your handling code here:
+        vetor[selecionado] = Integer.parseInt(txtNum.getValue().toString());
+        lista.removeAllElements();
+        for(int c = 0; c < vetor.length; c++) {
+            lista.addElement(vetor[c]);
+        }
+    }                                      
+
+
+
+
+
+
+
+private void lstVetorMouseClicked(java.awt.event.MouseEvent evt) {                                      
+        // TODO add your handling code here:
+        selecionado = lstVetor.getSelectedIndex();
+        lblSelecionado.setText("[" + selecionado + "]");
+    }                               
+
+
+
+
+
+ private void btnRemoveActionPerformed(java.awt.event.ActionEvent evt) {                                          
+        // TODO add your handling code here:
+        vetor[selecionado] = 0;
+        lista.removeAllElements();
+        for(int c = 0; c < vetor.length; c ++) {
+            lista.addElement(vetor[c]);
+        }
+    }                                     
+
+
+
+
+
+
+
+private void btnOrdemActionPerformed(java.awt.event.ActionEvent evt) {                                         
+        // TODO add your handling code here:
+        Arrays.sort(vetor);
+        lista.removeAllElements();
+        for(int c = 0; c < vetor.length; c ++) {
+            lista.addElement(vetor[c]);
+        }
+    }              
+
+
+
+
+
+
+
